@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מחוברים לחיים — סדרה במתנה | דליה גרינבאום</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* CSS - עיצוב ללא עיגולי פינות */
+    *, *::before, *::after { 
+        box-sizing: border-box; 
+        border-radius: 0 !important; 
+    }
+
+    :root {
+      --bg: #F4E9DC;
+      --text: #2F2F2F;
+      --muted: rgba(47, 47, 47, 0.7);
+      --accent: #E85E56;
+      --accent-dark: #D9554E;
+      --dark: #3A3A3A;
+      --form-bg: #2F2F2F;
+      --card-bg: #FBF8F4;
+      --container: 1100px;
+      --shadow-image: 0 30px 60px rgba(0, 0, 0, 0.12);
+      --transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Assistant', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* אנימציות חשיפה */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: var(--transition);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    img { 
+      display: block; 
+      max-width: 100%; 
+      height: auto; 
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1, h2, h3 { font-weight: 300; letter-spacing: -0.01em; text-wrap: balance; }
+
+    section { position: relative; padding: 100px 24px; }
+
+    .header {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 30px 0;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .logo { height: 60px; width: auto; opacity: 0.9; }
+
+    .hero { padding-top: 40px; padding-bottom: 80px; }
+
+    .hero-container {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .hero-image-wrap img { 
+      width: 100%; 
+      height: 600px; 
+      object-fit: cover; 
+      box-shadow: var(--shadow-image); 
+    }
+
+    .hero-text { max-width: 550px; }
+
+    .tagline {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .main-headline { font-size: clamp(48px, 5vw, 72px); line-height: 1.1; margin-bottom: 32px; }
+
+    .sub-headline { font-size: 22px; line-height: 1.6; margin-bottom: 24px; color: var(--muted); }
+
+    .hero-trust-line { font-size: 16px; color: var(--text); margin-bottom: 40px; display: flex; gap: 20px; font-weight: 600; }
+    .hero-trust-line span { display: flex; align-items: center; gap: 8px; }
+
+    .identification { margin-bottom: 48px; border-right: 2px solid var(--accent); padding-right: 24px; }
+    .identification p { font-size: 19px; margin-bottom: 12px; }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 18px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-button:hover { background: var(--accent-dark); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(232, 94, 86, 0.2); }
+
+    /* טופס הרשמה */
+    .registration-section { background: var(--form-bg); color: #fff; padding: 120px 24px; text-align: center; }
+
+    .form-container { max-width: 520px; margin: 0 auto; }
+
+    .form-badge {
+        display: inline-block;
+        background: rgba(232, 94, 86, 0.2);
+        color: var(--accent);
+        padding: 8px 24px;
+        margin-bottom: 40px;
+        border: 1px solid rgba(232, 94, 86, 0.3);
+        font-weight: 600;
+    }
+
+    .form-group { margin-bottom: 20px; text-align: right; }
+
+    .form-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 18px 24px;
+        color: #fff;
+        font-size: 18px;
+    }
+
+    .form-checkbox-group { display: flex; align-items: flex-start; gap: 12px; margin: 30px 0; text-align: right; }
+    .form-checkbox-label { font-size: 15px; color: rgba(255, 255, 255, 0.7); cursor: pointer; }
+
+    /* פיצול קטעים */
+    .split-section {
+      max-width: var(--container);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .split-section.single-col { grid-template-columns: 1fr; max-width: 800px; text-align: center; }
+    .split-section.reverse { direction: ltr; }
+    .split-section.reverse > * { direction: rtl; }
+
+    .section-title { font-size: clamp(36px, 4vw, 54px); line-height: 1.2; margin-bottom: 30px; }
+
+    .dark-bg { background: var(--dark); color: #fff; }
+    .dark-bg .section-text p { color: rgba(255,255,255,0.8); }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 40px; }
+    .card { background: var(--card-bg); padding: 30px; border: 1px solid rgba(0,0,0,0.05); transition: all 0.4s ease; }
+    .card:hover { transform: translateY(-8px); background: #fff; box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+    .card-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--accent); }
+
+    .check-list { list-style: none; padding: 0; text-align: right; display: inline-block; }
+    .check-list li { font-size: 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    .check-list li::before { content: '✓'; color: var(--accent); font-weight: 900; }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; margin-top: 60px; }
+    .testimonial-card { background: #fff; padding: 40px; text-align: right; }
+    .testimonial-author { margin-top: 24px; font-weight: 700; color: var(--accent); }
+    .stars { color: #FFD700; margin-bottom: 15px; }
+
+    .about-image { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 20px; }
+    .faq-item { background: rgba(255,255,255,0.4); padding: 30px; text-align: right; }
+
+    @media (max-width: 968px) {
+      .hero-container, .split-section, .testimonials-grid { grid-template-columns: 1fr; gap: 50px; }
+      .hero-image-wrap img { height: 400px; }
+      .hero-text { text-align: center; }
+      .hero-trust-line { justify-content: center; flex-wrap: wrap; }
+      .identification { border-right: none; border-top: 2px solid var(--accent); padding-right: 0; padding-top: 24px; }
+      .split-section.reverse { display: flex; flex-direction: column-reverse; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <!-- לוגו דליה -->
+    <img src="https://lh3.googleusercontent.com/d/1kpGL1-SvjgzHTWeV4XBqbfNG8ijn4iAe" alt="לוגו דליה גרינבאום" class="logo" />
+  </header>
+
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-image-wrap">
+        <!-- תמונת הירו -->
+        <img src="https://lh3.googleusercontent.com/d/14tmiG2SKun2I8toiCbBu9RdioZCCUFA0" alt="זוג ברגע יומיומי">
+      </div>
+      <div class="hero-text">
+        <span class="tagline">מחוברים לחיים</span>
+        <h1 class="main-headline">7 ימים שיחזירו אתכם אחד לשני.</h1>
+        <div class="sub-headline">סדרה קצרה במתנה לזוגות שעסוקים במשימות, אבל רוצים להרגיש שוב זוג.</div>
+        
+        <div class="hero-trust-line">
+            <span>✓ בחינם</span>
+            <span>✓ 15 דקות ביום</span>
+            <span>✓ ישירות לוואטסאפ</span>
+        </div>
+
+        <div class="identification">
+          <p>אתם לא רבים. אבל גם לא באמת מדברים.</p>
+          <p>מסתדרים עם העומס, מגדלים את הילדים, מנהלים בית...</p>
+          <p><strong>וישנים גב אל גב.</strong></p>
+        </div>
+        <a href="#register" class="cta-button">אני רוצה להתחיל משהו קטן אחרת ←</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #F9F3EB;">
+    <div class="split-section single-col reveal">
+        <h2 class="section-title">הסדרה הזאת בשבילכם אם...</h2>
+        <ul class="check-list">
+            <li>אתם רוצים להתקרב ולהחזיר את הניצוץ.</li>
+            <li>ההורות והמשימות "שאבו" אתכם.</li>
+            <li>נמאס לכם שאין לכם זמן לעצמכם כזוג.</li>
+            <li>אתם מרגישים שאתם שותפים לניהול הבית, אבל לא "ביחד".</li>
+        </ul>
+    </div>
+  </section>
+
+  <section class="split-section-wrapper">
+    <div class="split-section single-col reveal">
+      <div class="section-content">
+        <h2 class="section-title">אתם לא במשבר.<br>אבל גם לא באמת קרובים.</h2>
+        <div class="section-text">
+          <p>אתם מסתדרים. מנהלים בית, ילדים, שגרה.</p>
+          <p>אבל ביניכם - יש פחות רגעים שאתם באמת נפגשים בהם. ואי אפשר להגיד מתי זה בדיוק התחיל.</p>
+          <p class="highlight-text">הסדרה הזו נועדה לעזור לכם לעצור רגע ולהתחיל לדבר קצת אחרת.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-bg">
+    <div class="split-section single-col reveal">
+      <div class="section-content">
+        <h2 class="section-title">אתם לא רחוקים.<br>אבל לא באמת נפגשים.</h2>
+        <div class="section-text">
+          <p>רוב השיחות הן על מי לוקח, מי מביא, מה צריך. בערב - כל אחד עם המסך שלו.</p>
+          <p>לפעמים יש רגע כזה שיש מה להגיד, אבל אף אחד לא מתחיל. ואז גם זה עובר.</p>
+          <p>בין לבין יש שקט. לא שקט נעים, אלא שקט של שני אנשים שיש להם מה להגיד - ואף אחד לא מתחיל.</p>
+          <p style="font-size: 24px; font-weight: 600; color: #fff;">מתי זה נהיה ככה?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #efdfcc;">
+    <div class="split-section">
+      <div class="reveal">
+        <h2 class="section-title">מה קורה ב-7 הימים?</h2>
+        <div class="feature-grid">
+          <div class="card reveal delay-1">
+            <div class="card-title">סרטון וידאו יומי</div>
+            <div class="card-content">ליווי צעד אחר צעד שבו אני מסבירה ותומכת במה שחשוב באמת.</div>
+          </div>
+          <div class="card reveal delay-2">
+            <div class="card-title">משימה זוגית קצרה</div>
+            <div class="card-content">15-20 דקות שבהן מדברים על הקשר – בלי רעשי רקע.</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-content reveal delay-1">
+        <h2 class="section-title">מה זה נותן כבר עכשיו?</h2>
+        <ul style="list-style: none; padding: 0; font-size: 19px; line-height: 2;">
+          <li>✓ שיחה אחרת שלא הייתה קורית ביום רגיל.</li>
+          <li>✓ רגע אחד שבו אתם לא רק מנהלים את הבית.</li>
+          <li>✓ מבט שנשאר רגע אחד יותר.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+      <div class="split-section single-col reveal">
+          <h2 class="section-title">מה זוגות אומרים על הסדרה</h2>
+          <div class="testimonials-grid">
+              <div class="testimonial-card reveal delay-1">
+                  <div class="stars">★★★★★</div>
+                  <blockquote>״אחרי שנים שלא באמת דיברנו, התחלנו לדבר על מה שבאמת חשוב. זה נתן לנו הפסקה מהמרוץ היומיומי.״</blockquote>
+                  <div class="testimonial-author">שרה ויוסי, נשואים 12 שנה</div>
+              </div>
+              <div class="testimonial-card reveal delay-2">
+                  <div class="stars">★★★★★</div>
+                  <blockquote>״7 ימים זה נשמע כמו כלום, אבל משהו בדרך התחיל להשתנות. פשוט הפסקנו לדבר רק על הילדים.״</blockquote>
+                  <div class="testimonial-author">לירון ועמית, הורים ל-3</div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <section class="about">
+    <div class="split-section reverse">
+      <div class="section-content reveal">
+        <span class="tagline">נעים להכיר</span>
+        <h2 class="section-title">אני דליה גרינבאום.</h2>
+        <div class="section-text">
+          <p>כבר 30 שנה אני עובדת עם זוגות - לא במשבר, אלא בדיוק במקום הזה שקשה לשים עליו את האצבע.</p>
+          <p class="highlight-text">זה בדיוק מה שהסדרה הזאת פותחת.</p>
+        </div>
+      </div>
+      <div class="section-image reveal delay-1">
+        <!-- תמונת פרופיל דליה -->
+        <img src="https://lh3.googleusercontent.com/d/1Iu4AA2zLxrRsf31n7HjnUW2d26dmkcXK" alt="דליה גרינבאום" class="about-image">
+      </div>
+    </div>
+  </section>
+
+  <section class="registration-section" id="register">
+    <div class="form-container reveal">
+      <h2 class="form-title">מוכנים להתחיל?</h2>
+      <div class="form-badge">מאות זוגות כבר עברו את האתגר</div>
+      <form action="#" method="POST">
+        <div class="form-group"><input type="text" class="form-input" placeholder="השם שלכם" required></div>
+        <div class="form-group"><input type="email" class="form-input" placeholder="כתובת אימייל" required></div>
+        <div class="form-group"><input type="tel" class="form-input" placeholder="מספר טלפון" required></div>
+        <div class="form-checkbox-group">
+          <input type="checkbox" id="privacy" required>
+          <label for="privacy" class="form-checkbox-label">אני מאשר/ת קבלת מסרים לסדרה "מחוברים לחיים"</label>
+        </div>
+        <button type="submit" class="cta-button form-submit" style="width:100%">קדימה, יוצאים למסע ←</button>
+      </form>
+    </div>
+  </section>
+
+  <footer style="text-align: center; padding: 40px; color: var(--muted); font-size: 14px;">
+    &copy; 2024 דליה גרינבאום - מחוברים לחיים. כל הזכויות שמורות.
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
